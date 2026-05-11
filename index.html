@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What To Wear Today?</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <h1>⛅ What To Wear Today?</h1>
+
+    <!-- Search -->
+    <div class="search-box">
+      <input type="text" id="cityInput" placeholder="Enter city name... e.g. Delhi" />
+      <button id="searchBtn">Search</button>
+    </div>
+
+    <!-- Error Message -->
+    <div class="error-msg" id="errorMsg">City not found! Please check the name.</div>
+
+    <!-- Weather Card -->
+    <div class="weather-card" id="weatherCard">
+      <div id="cityName">City Name</div>
+      <div id="temperature">--°C</div>
+      <div id="description">Weather Description</div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">Humidity</div>
+          <div class="stat-value" id="humidity">--%</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Wind</div>
+          <div class="stat-value" id="wind">-- km/h</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Rain</div>
+          <div class="stat-value" id="rain">--%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Outfit Suggestion -->
+    <div class="suggestion-card">
+      <div class="suggestion-title">👕 What To Wear</div>
+      <div id="outfitText">Search a city first</div>
+    </div>
+
+    <!-- Activity Suggestion -->
+    <div class="suggestion-card">
+      <div class="suggestion-title">🏃 What To Do Today</div>
+      <div id="activityText">--</div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">Made with ❤️ — What To Wear Today?</div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
