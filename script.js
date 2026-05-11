@@ -1,4 +1,4 @@
-const API_KEY = '00973880df7f7bf88d01f37d3a06adbd'; // paste your key here
+const API_KEY = '00973880df7f7bf88d01f37d3a06adbd'; // paste your actual key here
 
 // Press Enter to search
 document.getElementById('cityInput').addEventListener('keypress', function (e) {
@@ -31,11 +31,13 @@ function getWeather(city) {
       return response.json();
     })
     .then(function (data) {
+      console.log(data);
+
       if (data.cod === '404') {
-        // City not found
         document.getElementById('errorMsg').style.display = 'block';
         return;
       }
+
       displayWeather(data);
     })
     .catch(function (error) {
@@ -62,9 +64,9 @@ function displayWeather(data) {
   document.getElementById('wind').textContent = windSpeed + ' km/h';
   document.getElementById('rain').textContent = rainChance + '%';
 
-  // Change temperature color based on heat
+  // Change temperature color
   const tempEl = document.getElementById('temperature');
-  tempEl.className = ''; // reset
+  tempEl.className = '';
   if (temp >= 35) {
     tempEl.classList.add('hot');
   } else if (temp <= 15) {
@@ -108,13 +110,19 @@ function getActivitySuggestion(temp, rain, wind) {
   if (rain > 70) {
     activity = '🌧️ Heavy rain expected. Stay indoors — perfect day for movies or reading!';
   } else if (temp >= 38) {
-    activity = '🏠 Too hot to go out. Stay indoors between 12–4pm. Evening walk is okay.';
+    activity = '🏠 Extremely hot! Stay indoors between 12–4pm. Keep yourself hydrated.';
+  } else if (temp >= 33) {
+    activity = '🥵 Very hot outside. Avoid going out in the afternoon. Evening walk is okay.';
   } else if (temp >= 22 && temp <= 32 && rain < 40) {
     activity = '🏃 Great day to go outside! Morning walk, sports, or a park visit — go for it!';
+  } else if (temp >= 15 && temp < 22) {
+    activity = '🚶 Pleasant weather. Light outdoor activity is fine. Carry a light jacket for evening.';
+  } else if (temp < 15) {
+    activity = '🧥 Cold outside. Bundle up if going out. Hot coffee weather!';
   } else if (wind > 40) {
     activity = '💨 Very windy today. Avoid outdoor activities. Stay safe.';
   } else {
-    activity = '🚶 Decent day. Light outdoor activity is fine. Carry a jacket just in case.';
+    activity = '🌤️ Decent day. Light outdoor activity is fine.';
   }
 
   document.getElementById('activityText').textContent = activity;
